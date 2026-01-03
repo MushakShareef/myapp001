@@ -1,16 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #390099;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -23,4 +18,176 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  min-height: 70px;
+  background: linear-gradient(90deg, #000207, #390099);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.header-left{
+  font-size: clamp(18px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  font-weight: bolder;
+}
+
+/* Board in the BODY */  
+
+.board {
+  background: #5c4033; /* wood-like color 4b3621 */
+  background: linear-gradient(135deg, #f8f8f8, #390099);
+  border: #fafafb 1px solid;
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+  padding: 20px;
+}
+
+
+/* Board nails */
+.nail {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 30% 30%, #eee, #555);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* Nail positions */
+.nail-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.nail-tr {
+  top: 10px;
+  right: 10px;
+}
+
+.nail-bl {
+  bottom: 10px;
+  left: 10px;
+}
+
+.nail-br {
+  bottom: 10px;
+  right: 10px;
+}
+
+/* Stack container */
+.paper-stack {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  margin: auto;
+}
+
+/* Paper base */
+.paper {
+  position: absolute;
+  width: 180px;
+  min-height: 120px;
+  background: #fff9c4;
+  padding: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  font-size: 14px;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+  display: flex;
+  align-items: center;     /* vertical center */
+  justify-content: center; /* horizontal center */
+
+  /* 👇 THIS IS THE KEY */
+  transform-origin: top center;
+}
+.paper-back {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  z-index: 1;
+}
+
+.paper-front {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(4deg);
+  z-index: 2;
+}
+
+
+.pin {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: crimson;
+  border-radius: 50%;
+  z-index: 5; /* 👈 must be highest */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+
+
+@media (min-width: 1024px){
+  .site-header{
+    min-height: 150px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .paper-stack {
+    margin: 0 auto;
+  }
+}
+
+
+
+
+.flower-pot {
+  display: block;
+  position: absolute;
+  left: 80px;
+  bottom: 10px;
+}
+
+/* Image visible by default (large screens) */
+.flower-img img {
+  width: 420px;   /* or any size you want */
+  height: auto;
+  display: block;
+}
+
+/* Hide image on mobile */
+@media (max-width: 768px) {
+  .flower-pot {
+    display: none;
+  }
+}
+
+
+.flower-text {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  color: rgba(255, 255, 255, 0.95);
+
+  position: relative;
+  bottom: 0;
+
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.35),
+    0 0 14px rgba(180, 140, 255, 0.25);
 }
