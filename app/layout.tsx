@@ -55,6 +55,13 @@ export default function RootLayout({
 
         {children}
         <Analytics />
+        <footer className="site-footer">
+          <div className="footer-content">
+            <p>📞 Phone: +91 70102 39825</p>
+            <p>✉️ Email: sivcanopi@gmail.com</p>
+          </div>
+        </footer>
+
       </body>
     </html>
   );
